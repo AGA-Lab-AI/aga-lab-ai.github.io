@@ -205,9 +205,11 @@ A misspelled key in `include`/`exclude` makes the build fail.
 ```yaml
 - year: 2026
   file: 2026-workshop.jpg
-  caption: "KIAS workshop, Seoul"   # one line; Markdown allowed
+  caption: "November 2026, KIAS workshop, Seoul"   # one line; Markdown allowed
 ```
 
+- **Captions always start with the month and year**, in the form `"<Month> <YYYY>, <description>"`
+  (e.g. `"December 2026, AGA Lab @ NeurIPS 2026 Sydney"`).
 - The Photos page groups photos by `year` (newest first); within a year, photos follow the file order.
 - Thumbnails (WebP) are generated at build time, and clicking a photo opens a copy at most 2000 px wide,
   so large originals don't slow the page down.

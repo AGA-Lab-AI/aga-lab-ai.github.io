@@ -3,17 +3,23 @@
 #
 #   - year: 2026
 #     file: 2026-workshop.jpg        # file in src/assets/photos/
-#     caption: "KIAS workshop, Seoul"  # one line; Markdown allowed
+#     caption: "November 2026, KIAS workshop, Seoul"  # one line; Markdown allowed
+#
+# Captions ALWAYS start with the month and year: "<Month> <YYYY>, <description>".
 #
 # Photos of any size are fine: thumbnails are generated automatically at build time.
 
 - year: 2026
   file: 2026-12-neurips-sydney-1.jpg
-  caption: "AGA Lab @ NeurIPS 2026 Sydney"
+  caption: "December 2026, AGA Lab @ NeurIPS 2026 Sydney"
 
 - year: 2026
   file: 2026-12-neurips-sydney-2.jpg
-  caption: "AGA Lab @ NeurIPS 2026 Sydney"
+  caption: "December 2026, AGA Lab @ NeurIPS 2026 Sydney"
+
+- year: 2026
+  file: 2026-11-kias-workshop.jpg
+  caption: "November 2026, KIAS Center for AI and Natural Sciences Workshop"
 
 - year: 2026
   file: 2026-10-taehwa-river-1.jpg
