@@ -8,6 +8,14 @@
 # Photos of any size are fine: thumbnails are generated automatically at build time.
 
 - year: 2026
+  file: 2026-12-neurips-sydney-1.jpg
+  caption: "AGA Lab @ NeurIPS 2026 Sydney"
+
+- year: 2026
+  file: 2026-12-neurips-sydney-2.jpg
+  caption: "AGA Lab @ NeurIPS 2026 Sydney"
+
+- year: 2026
   file: 2026-10-taehwa-river-1.jpg
   caption: "October 2026, Lab outing at Taehwa River"
 
