@@ -6,6 +6,15 @@
 # The home page shows the most recent items; /news shows everything.
 
 - date: 2026-12
+  text: "[Student as Strong as Teacher: Scaling Synthetic Data in Knowledge Distillation of Classifiers](https://openreview.net/forum?id=ySQajKziJR) is accepted at ICLR 2027."
+
+- date: 2026-12
+  text: "[MATE: Solving Contextual Markov Decision Processes with Memory of Accumulated Transition Embeddings](https://openreview.net/forum?id=y5DS1i7uTK) is accepted at ICLR 2027."
+
+- date: 2026-12
+  text: "[This Is Your Doge, If It Please You: Exploring Deception and Robustness in Mixture of LLMs](https://arxiv.org/abs/2503.05856) is accepted at SaTML 2027."
+
+- date: 2026-12
   text: "AGA Lab attends NeurIPS 2026 in Sydney"
 
 - date: 2026-09-29
