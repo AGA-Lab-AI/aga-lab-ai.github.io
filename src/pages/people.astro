@@ -38,7 +38,7 @@ const alumni = people.filter((p) => p.alumni);
         <h2>Alumni</h2>
         <ul>
           {alumni.map((p) => (
-            <li>{p.name}</li>
+            <li>{p.name}{p.program && ` (${p.program})`}</li>
           ))}
         </ul>
       </section>

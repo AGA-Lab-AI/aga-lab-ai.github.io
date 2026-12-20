@@ -15,7 +15,7 @@
 #       linkedin: https://www.linkedin.com/in/...
 #       email: someone@unist.ac.kr
 #     alumni: true                   # optional; moves the person to the Alumni section
-#     now: "Ph.D. student at ..."    # optional metadata; Alumni displays names only
+#     now: "Ph.D. student at ..."    # optional metadata; not displayed in Alumni
 #
 # Photos: square images (~480x480 JPG) work best.
 
@@ -116,8 +116,9 @@
   program: Undergraduate Student in Computer Science, UNIST
   photo: seyoon-hong.jpg
 
-# ---- Alumni (names only on the People page) ----
+# ---- Alumni (names and optional role labels; no photos) ----
 - name: Jian Jeong
   name_ko: 정지안
   role: undergrad
+  program: Undergraduate Intern
   alumni: true
