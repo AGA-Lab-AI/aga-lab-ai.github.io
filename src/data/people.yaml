@@ -90,13 +90,13 @@
 - name: Byeonggwan Lee
   name_ko: 이병관
   role: grad
-  program: Graduate Student
+  program: M.S. Student, Graduate School of AI, UNIST
   photo: byeonggwan-lee.jpg
 
 - name: Minsoo Kim
   name_ko: 김민수
   role: grad
-  program: Graduate Student
+  program: M.S. Student, Graduate School of AI, UNIST
   photo: minsoo-kim.jpg
   links:
     linkedin: https://www.linkedin.com/in/minsoo-kim-55819043b
@@ -115,6 +115,12 @@
   role: undergrad
   program: Undergraduate Student in Computer Science, UNIST
   photo: seyoon-hong.jpg
+
+- name: Jaeyun Lim
+  name_ko: 임재윤
+  role: undergrad
+  program: Undergraduate Intern
+  photo: jaeyun-lim.jpg
 
 # ---- Alumni (names and optional role labels; no photos) ----
 - name: Jian Jeong
