@@ -62,6 +62,7 @@
   photo: davin-kim.jpg
   links:
     homepage: https://davinkim03.github.io/
+    linkedin: https://www.linkedin.com/in/davin-kim-bbbb1336b/
 
 - name: Seonggeun Ahn
   name_ko: 안성근
@@ -78,6 +79,7 @@
   photo: huiwon-jeong.jpg
   links:
     homepage: https://huiwonjeong0116.github.io/
+    linkedin: https://www.linkedin.com/in/huiwon-jeong-957298424?utm_source=share_via&utm_content=profile&utm_medium=member_ios
 
 - name: Jaeyeon Heo
   name_ko: 허재연
@@ -86,12 +88,15 @@
   photo: jaeyeon-heo.jpg
   links:
     homepage: https://jaeyeone.github.io/
+    linkedin: https://www.linkedin.com/in/jaeyeonelenaheo
 
 - name: Byeonggwan Lee
   name_ko: 이병관
   role: grad
   program: M.S. Student, Graduate School of AI, UNIST
   photo: byeonggwan-lee.jpg
+  links:
+    linkedin: https://www.linkedin.com/in/%EB%B3%91%EA%B4%80-%EC%9D%B4-b47144309/
 
 - name: Minsoo Kim
   name_ko: 김민수
