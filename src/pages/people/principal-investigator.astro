@@ -2,11 +2,44 @@
 import Base from '../../layouts/Base.astro';
 import PIProfile from '../../components/PIProfile.astro';
 import { getPI } from '../../lib/data';
+import CV from '../../content/pi-cv.md';
 
 const pi = await getPI();
 ---
 
 <Base title="Principal Investigator">
   <h1>Principal Investigator</h1>
-  <PIProfile pi={pi} />
+  <PIProfile pi={{ ...pi, education: [] }} />
+  <p class="contact"><a href="mailto:swyoon@unist.ac.kr">swyoon@unist.ac.kr</a></p>
+  <nav class="cv-nav" aria-label="Profile sections">
+    <a href="#research-interests">Research</a>
+    <a href="#academic-and-professional-experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#honors-and-awards">Awards</a>
+    <a href="#research-visits">Visits</a>
+    <a href="#selected-invited-talks">Talks</a>
+    <a href="#teaching-and-tutorials">Teaching</a>
+    <a href="#professional-service">Service</a>
+    <a href="#publications">Publications</a>
+  </nav>
+  <div class="cv prose"><CV /></div>
 </Base>
+
+<style>
+  .contact { margin-block: 1rem 1.5rem; }
+  .cv-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+  }
+  .cv :global(h3) { margin-top: 1.75rem; margin-bottom: 0.4rem; }
+  .cv :global(h3 + p) { color: var(--muted); margin-top: 0; }
+  .cv :global(h3 + p strong) { color: var(--fg); font-weight: 500; }
+  .cv :global(li) { margin-block: 0.6rem; }
+  .cv :global(p), .cv :global(li) { overflow-wrap: anywhere; }
+</style>

@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PIProfile from '../../components/PIProfile.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import { ROLE_GROUPS, getPeople } from '../../lib/data';
 
-const people = await getPeople();
+const people = (await getPeople()).filter((p) => p.role !== 'pi');
 const current = people.filter((p) => !p.alumni);
 const alumni = people.filter((p) => p.alumni);
 ---
@@ -18,15 +17,9 @@ const alumni = people.filter((p) => p.alumni);
       return (
         <section>
           <h2>{label}</h2>
-          {role === 'pi' ? (
-            members.map((p) => <PIProfile pi={p} />)
-          ) : (
-            <div class="people">
-              {members.map((p) => (
-                <PersonCard person={p} />
-              ))}
-            </div>
-          )}
+          <div class="people">
+            {members.map((p) => <PersonCard person={p} />)}
+          </div>
         </section>
       );
     })

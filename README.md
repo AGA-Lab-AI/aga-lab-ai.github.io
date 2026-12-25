@@ -193,7 +193,7 @@ A misspelled key in `include`/`exclude` makes the build fail.
     email: gildong@unist.ac.kr
 ```
 
-- The People menu opens two subpages: Principal Investigator (`/people/principal-investigator/`) shows only the PI profile, and Members (`/people/members/`) preserves the full original People listing, including the PI and alumni. Existing `/people/` links redirect to Members.
+- The People menu opens two subpages: Principal Investigator (`/people/principal-investigator/`) shows only the PI profile, and Members (`/people/members/`) shows lab members and alumni, excluding the PI. The detailed PI page uses `src/content/pi-cv.md`, adapted from the private CV without phone numbers or referee contact details. Existing `/people/` links redirect to Members.
 - `role` decides the section on the Members page; order within a section follows the file.
 - When someone leaves the lab, **don't delete the entry**. Add `alumni: true` (and optionally
   `now: "Ph.D. student at ..."`). They move to the Alumni section and stay bold in publications.

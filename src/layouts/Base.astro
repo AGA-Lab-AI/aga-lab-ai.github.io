@@ -66,7 +66,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             n.children ? (
               <details class="nav-dropdown">
                 <summary class={isActive(n.href) ? 'active' : undefined}>
-                  {n.label}<span class="nav-chevron" aria-hidden="true">▾</span>
+                  {n.label}<svg class="nav-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
                 <div class="nav-submenu">
                   {n.children.map((child) => (
@@ -178,6 +178,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: relative;
   }
   .nav-dropdown summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     list-style: none;
     cursor: pointer;
   }
@@ -185,9 +188,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     display: none;
   }
   .nav-chevron {
-    display: inline-block;
-    margin-left: 0.35rem;
-    font-size: 0.75em;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
   }
   .nav-dropdown[open] .nav-chevron {
     transform: rotate(180deg);
