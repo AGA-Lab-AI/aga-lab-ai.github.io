@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PIProfile from '../../components/PIProfile.astro';
+import { getPI } from '../../lib/data';
+
+const pi = await getPI();
+---
+
+<Base title="Principal Investigator">
+  <h1>Principal Investigator</h1>
+  <PIProfile pi={pi} />
+</Base>

@@ -12,7 +12,14 @@ const fullTitle = title ? `${title} | ${SITE}` : `${SITE} — Active Generative 
 
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/people/', label: 'People' },
+  {
+    href: '/people/',
+    label: 'People',
+    children: [
+      { href: '/people/principal-investigator/', label: 'Principal Investigator' },
+      { href: '/people/members/', label: 'Members' },
+    ],
+  },
   { href: '/publications/', label: 'Publications' },
   { href: '/news/', label: 'News' },
   { href: '/research-statement/', label: 'Research' },
@@ -56,7 +63,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <label for="nav-toggle" class="nav-button" aria-hidden="true">☰</label>
         <nav>
           {nav.map((n) => (
-            <a href={n.href} class={isActive(n.href) ? 'active' : undefined}>{n.label}</a>
+            n.children ? (
+              <details class="nav-dropdown">
+                <summary class={isActive(n.href) ? 'active' : undefined}>
+                  {n.label}<span class="nav-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="nav-submenu">
+                  {n.children.map((child) => (
+                    <a href={child.href} class={isActive(child.href) ? 'active' : undefined}
+                      aria-current={isActive(child.href) ? 'page' : undefined}>{child.label}</a>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a href={n.href} class={isActive(n.href) ? 'active' : undefined}>{n.label}</a>
+            )
           ))}
         </nav>
       </div>
@@ -77,6 +98,20 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </footer>
   </body>
 </html>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown').forEach((dropdown) => {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !dropdown.contains(event.target)) dropdown.open = false;
+    });
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        dropdown.open = false;
+        dropdown.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>
 
 <style>
   .site-header {
@@ -121,20 +156,63 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     gap: 1.25rem;
     flex-wrap: wrap;
   }
-  nav a {
+  nav a,
+  .nav-dropdown summary {
     color: var(--muted);
     font-size: 0.95rem;
     font-weight: 500;
     padding: 0.25rem 0;
     border-bottom: 2px solid transparent;
   }
-  nav a:hover {
+  nav a:hover,
+  .nav-dropdown summary:hover {
     color: var(--fg);
     text-decoration: none;
   }
-  nav a.active {
+  nav a.active,
+  .nav-dropdown summary.active {
     color: var(--accent);
     border-bottom-color: var(--accent);
+  }
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .nav-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-chevron {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 0.75em;
+  }
+  .nav-dropdown[open] .nav-chevron {
+    transform: rotate(180deg);
+  }
+  .nav-submenu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 235px;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  }
+  .nav-submenu a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+    border-bottom: 0;
+    border-radius: 5px;
+  }
+  .nav-submenu a:hover,
+  .nav-submenu a.active {
+    background: var(--accent-soft);
   }
   #nav-toggle,
   .nav-button {
@@ -156,6 +234,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       width: 100%;
       gap: 0.25rem;
       padding-bottom: 0.75rem;
+    }
+    .nav-submenu {
+      position: static;
+      min-width: 0;
+      margin-top: 0.25rem;
+      margin-left: 0.75rem;
+      box-shadow: none;
     }
     #nav-toggle:checked ~ nav {
       display: flex;
